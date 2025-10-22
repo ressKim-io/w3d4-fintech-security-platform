@@ -1,0 +1,98 @@
+# -----------------------------------------------------------------------------
+# OS/Environment Specific Files
+# -----------------------------------------------------------------------------
+
+## macOS
+# General files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Finder settings
+.VolumeIcon.icns
+.TemporaryItems
+.Trashes
+
+## Windows / WSL
+# Thumbs.db, desktop.ini (Windows system files often seen in WSL environment)
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------------
+# IDE / Editor Specific Files (VS Code)
+# -----------------------------------------------------------------------------
+
+## VS Code
+# VS Code는 프로젝트에 필요한 설정을 `.vscode/`에 저장합니다.
+# 일반적으로 `settings.json`, `launch.json`, `tasks.json` 등은 팀원 간 공유를 위해 
+# 추적하는 것이 좋지만, 워크스페이스 상태 파일이나 특정 캐시 파일은 제외할 수 있습니다.
+# 만약 팀 전체가 동일한 VS Code 설정을 공유하려면 `.vscode/` 자체를 제외하지 마세요.
+
+.vscode/
+# 아래는 일반적으로 제외되는 VS Code 특정 파일 (선택적으로 포함)
+# 추적해야 하는 `settings.json`, `launch.json` 등을 제외하려면 아래 줄을 지우거나 `!`를 사용해 포함해야 합니다.
+# 예: 추적할 파일은 `!.vscode/*.json`
+# (만약 `.vscode/` 디렉토리 전체를 추적하고 싶다면, 위의 `.vscode/` 라인을 삭제하고,
+# 아래의 사용자별 캐시 파일만 제외하는 것을 고려하세요.)
+
+# 워크스페이스 상태 (사용자별)
+.vscode/*.log
+.vscode/.ropeproject
+.vscode/pylance.log
+.vscode/.node_repl_history
+.vscode/settings.json.bak
+.vscode/c_cpp_properties.json.bak
+
+# -----------------------------------------------------------------------------
+# Dependency / Build Artifacts
+# -----------------------------------------------------------------------------
+
+## Dependencies
+# Node.js (JavaScript/TypeScript 프로젝트의 경우)
+/node_modules
+npm-debug.log*
+yarn-error.log
+
+# Python (Python 프로젝트의 경우)
+__pycache__/
+*.py[cod]
+*$py.class
+/venv
+/env
+.env
+.venv
+
+# Java / Maven / Gradle 등 (사용하는 기술 스택에 따라 추가)
+/target/
+/build/
+
+# -----------------------------------------------------------------------------
+# Kubernetes / Containerization Artifacts
+# -----------------------------------------------------------------------------
+
+## k8s / Docker
+# 빌드된 이미지 파일 (로컬 테스트용)
+*.tar
+
+# 환경 변수 파일 (보안에 민감한 정보 포함 가능)
+.env
+.env.*
+!*.example # .env.example과 같이 템플릿 파일은 추적
+
+# 로컬 테스트 클러스터/Minikube 관련
+.minikube/
+/kubeconfig* # 로컬 kubeconfig 파일 (보안을 위해)
+
+# -----------------------------------------------------------------------------
+# Logs, Temp Files, and Backup Files
+# -----------------------------------------------------------------------------
+
+# Logs
+log/
+*.log
+*.tmp
+*.bak
+*~ # Emacs, Vim 등에서 생성되는 백업 파일
